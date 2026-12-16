@@ -20,7 +20,6 @@ public interface VenueRepository extends JpaRepository<Venue, UUID> {
     String COLUMNS = """
             SELECT v.id AS "id",
                    v.name AS "name",
-                   v.address AS "address",
                    v.city AS "city",
                    ST_Y(CAST(v.location AS geometry)) AS "latitude",
                    ST_X(CAST(v.location AS geometry)) AS "longitude",
@@ -100,7 +99,6 @@ public interface VenueRepository extends JpaRepository<Venue, UUID> {
     interface VenueRow {
         UUID getId();
         String getName();
-        String getAddress();
         String getCity();
         Double getLatitude();
         Double getLongitude();

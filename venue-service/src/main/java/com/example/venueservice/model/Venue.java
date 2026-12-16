@@ -29,9 +29,6 @@ public class Venue {
     @Column(nullable = false, length = 120)
     private String name;
 
-    @Column(length = 255)
-    private String address;
-
     @Column(nullable = false, length = 80)
     private String city;
 
@@ -62,8 +59,6 @@ public class Venue {
     public void setId(UUID id) { this.id = id; }
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
-    public String getAddress() { return address; }
-    public void setAddress(String address) { this.address = address; }
     public String getCity() { return city; }
     public void setCity(String city) { this.city = city; }
     public Point getLocation() { return location; }

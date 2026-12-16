@@ -1,0 +1,8 @@
+# Local secrets (Neon writes DATABASE_URL etc. here)
+.env
+.env.local
+.env.*.local
+.neon
+node_modules/
+
+target/
