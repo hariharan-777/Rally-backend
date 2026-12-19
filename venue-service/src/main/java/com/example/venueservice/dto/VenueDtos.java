@@ -19,7 +19,6 @@ public final class VenueDtos {
 
     public record CreateVenueRequest(
             @NotBlank @Size(max = 120) String name,
-            @Size(max = 255) String address,
             @NotBlank @Size(max = 80) String city,
             @NotNull @DecimalMin("-90") @DecimalMax("90") Double latitude,
             @NotNull @DecimalMin("-180") @DecimalMax("180") Double longitude,
@@ -41,7 +40,6 @@ public final class VenueDtos {
     public record VenueResponse(
             UUID id,
             String name,
-            String address,
             String city,
             double latitude,
             double longitude,

@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "BookingServiceApplication",
+            "request": "launch",
+            "mainClass": "com.example.bookingservice.BookingServiceApplication",
+            "projectName": "booking-service"
+        },
+        {
+            "type": "java",
             "name": "Current File",
             "request": "launch",
             "mainClass": "${file}"

@@ -36,13 +36,12 @@ public class VenueService {
     public VenueDtos.VenueResponse create(VenueDtos.CreateVenueRequest request) {
         Venue venue = new Venue();
         venue.setName(request.name().trim());
-        venue.setAddress(request.address());
         venue.setCity(request.city().trim());
         venue.setLocation(WGS84.createPoint(new Coordinate(request.longitude(), request.latitude())));
         venue.setPricePerHour(request.pricePerHour());
         venue.setSports(EnumSet.copyOf(request.sports()));
         repository.save(venue);
-        return new VenueDtos.VenueResponse(venue.getId(), venue.getName(), venue.getAddress(), venue.getCity(),
+        return new VenueDtos.VenueResponse(venue.getId(), venue.getName(), venue.getCity(),
                 request.latitude(), request.longitude(), venue.getPricePerHour(), venue.getSports(), null);
     }
 
@@ -88,7 +87,7 @@ public class VenueService {
     }
 
     private VenueDtos.VenueResponse toResponse(VenueRepository.VenueRow row) {
-        return new VenueDtos.VenueResponse(row.getId(), row.getName(), row.getAddress(), row.getCity(),
+        return new VenueDtos.VenueResponse(row.getId(), row.getName(), row.getCity(),
                 row.getLatitude(), row.getLongitude(), row.getPricePerHour(), parseSports(row.getSports()),
                 row.getDistanceMeters());
     }
